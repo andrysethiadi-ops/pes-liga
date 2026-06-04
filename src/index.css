@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { font-family: 'Barlow', sans-serif; }
+  h1, h2, h3, .font-display { font-family: 'Barlow Condensed', sans-serif; }
+}
+
+@layer components {
+  .pitch-bg {
+    background-color: #0a1f0e;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.03) 59px, rgba(255,255,255,0.03) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,0.03) 59px, rgba(255,255,255,0.03) 60px);
+  }
+  .card-glass {
+    background: rgba(15, 45, 20, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(61, 171, 82, 0.2);
+  }
+  .card-dark {
+    background: rgba(10, 31, 14, 0.85);
+    border: 1px solid rgba(61, 171, 82, 0.15);
+  }
+  .tab-active { border-bottom: 3px solid #ffbe1a; color: #ffbe1a; }
+  .tab-inactive { border-bottom: 3px solid transparent; color: rgba(255,255,255,0.5); }
+  .tab-inactive:hover { color: rgba(255,255,255,0.8); }
+  .input-field {
+    background: rgba(10, 31, 14, 0.9);
+    border: 1px solid rgba(61, 171, 82, 0.3);
+    color: white;
+    transition: border-color 0.2s;
+  }
+  .input-field:focus { outline: none; border-color: #3dab52; }
+  .input-field::placeholder { color: rgba(255,255,255,0.3); }
+  .btn-primary {
+    background: linear-gradient(135deg, #3dab52, #246b30);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #69c87a, #3dab52); transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-gold {
+    background: linear-gradient(135deg, #ffbe1a, #c48a00);
+    color: #3d2a00;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-gold:hover { background: linear-gradient(135deg, #ffcc55, #e9a800); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(61, 171, 82, 0.3);
+    color: rgba(255,255,255,0.6);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(61, 171, 82, 0.6); color: white; }
+  .team-chip {
+    background: rgba(61, 171, 82, 0.1);
+    border: 1px solid rgba(61, 171, 82, 0.25);
+    animation: chipIn 0.2s ease;
+  }
+  .match-card { transition: all 0.2s; animation: slideIn 0.25s ease; }
+  .match-card:hover { border-color: rgba(61, 171, 82, 0.4) !important; }
+  .score-input {
+    background: rgba(10, 31, 14, 0.9);
+    border: 1px solid rgba(61, 171, 82, 0.3);
+    color: white;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    width: 56px; height: 48px;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+  }
+  .score-input:focus { outline: none; border-color: #ffbe1a; }
+  .winner-row { background: rgba(255, 190, 26, 0.08); }
+  .rank-1-row { background: rgba(255, 190, 26, 0.06); }
+  .confetti-anim { animation: confettiPop 0.5s ease; }
+  
+  .progress-bar { background: rgba(61,171,82,0.15); border-radius: 4px; overflow:hidden; }
+  .progress-fill { background: linear-gradient(90deg, #3dab52, #ffbe1a); border-radius: 4px; transition: width 0.5s ease; }
+}
+
+@keyframes chipIn { from { opacity:0; transform:scale(0.85); } to { opacity:1; transform:scale(1); } }
+@keyframes slideIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes confettiPop { 0%{transform:scale(0.8);opacity:0} 60%{transform:scale(1.05)} 100%{transform:scale(1);opacity:1} }
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(10,31,14,0.5); }
+::-webkit-scrollbar-thumb { background: rgba(61,171,82,0.4); border-radius: 3px; }
